@@ -25,10 +25,10 @@ jobs:
           kubectl apply -f tests/data
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
       - name: Install cargo-tarpaulin
-        uses: taiki-e/install-action@cargo-tarpaulin
+        uses: taiki-e/install-action@bdc3942aecfc51627dd0210568017d6fbe4162b0 # cargo-tarpaulin
 
       - name: Run cargo-tarpaulin
         run: cargo tarpaulin --out Xml -- --test-threads 1

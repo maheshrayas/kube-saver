@@ -9,15 +9,15 @@ images:
     newTag: latest
 
 patches:
-  - |
-    apiVersion: apps/v1
-    kind: Deployment
-    metadata:
-      namespace: kube-saver
-      name: kube-saver-operator
-    spec:
-      template:
-        spec:
-          containers:
-            - name: kube-saver-operator
-              imagePullPolicy: IfNotPresent
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        namespace: kube-saver
+        name: kube-saver-operator
+      spec:
+        template:
+          spec:
+            containers:
+              - name: kube-saver-operator
+                imagePullPolicy: IfNotPresent

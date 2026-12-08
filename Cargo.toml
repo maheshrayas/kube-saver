@@ -25,7 +25,7 @@ futures = "~0.3"
 serde = "~1.0"
 serde_json = "~1.0"
 serde_yaml = "0.9.1"
-schemars = "~0.8"
+schemars = "~1.2.0"
 thiserror = "2.0" # Custom Error definitions and convenient error mappings
 yaml-rust = "0.4.5"
 jmespath =  { version = "0.3.0", features = ["sync"] }

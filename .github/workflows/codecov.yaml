@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    paths:
+      - .github/workflows/codecov.yaml
+  workflow_dispatch:
 
 jobs:
   check:
@@ -21,16 +25,13 @@ jobs:
           kubectl apply -f tests/data
 
       - name: Install stable toolchain
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-tarpaulin
+        uses: taiki-e/install-action@cargo-tarpaulin
 
       - name: Run cargo-tarpaulin
-        uses: actions-rs/tarpaulin@v0.1
-        with:
-          version: "0.20.1"
-          args: "-- --test-threads 1"
+        run: cargo tarpaulin --out Xml -- --test-threads 1
 
       - name: Upload to codecov.io
         uses: codecov/codecov-action@v7

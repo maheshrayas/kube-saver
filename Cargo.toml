@@ -29,15 +29,12 @@ serde_json = "~1.0"
 serde_yaml = "0.9.1"
 schemars = "1.2"
 thiserror = "2.0" # Custom Error definitions and convenient error mappings
-yaml-rust = "0.4.5"
 jmespath =  { version = "0.5.0", features = ["sync"] }
 regex = "1.5.5"
 chrono-tz = "0.10.0"
 async-trait = "0.1.53"
 tracing = "0.1.37"
 clap = { version = "4.4.0", features = ["derive"] }
-openssl = { version = "0.10", features = ["vendored"] }
-openssl-src = ">=111.25, <400.1"
 chrono={version = "0.4.22", default-features = false, features = ["clock"]}
 reqwest= {version = "0.13.5", features= ["multipart", "json"]}
 csv="1.1.6"

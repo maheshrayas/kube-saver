@@ -46,7 +46,7 @@ impl Res for StateSet<'_> {
         let mut list_ss: Vec<ScaledResources> = vec![];
         for item in ss.items {
             let result = item.parse(self.expression).await?;
-            let original_count = (item.spec.unwrap().replicas.unwrap()).to_string();
+            let original_count = (item.spec.replicas.unwrap()).to_string();
             if result {
                 let pat = ScalingMachinery {
                     tobe_replicas: self.replicas,
@@ -91,7 +91,7 @@ impl ResourceExtension for Api<StatefulSet> {
                 "Parsing statefulset {} since its in namespace {:?}",
                 name, namespace
             );
-            let original_count = (item.spec.unwrap().replicas.unwrap()).to_string();
+            let original_count = (item.spec.replicas.unwrap()).to_string();
             let pat = ScalingMachinery {
                 tobe_replicas: replicas,
                 original_replicas: original_count,

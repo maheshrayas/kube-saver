@@ -48,7 +48,7 @@ impl<'a> Res for Deploy<'a> {
         // TODO: Multiple threads
         for item in list.items {
             let result = item.parse(self.expression).await?;
-            let original_count = (item.spec.unwrap().replicas.unwrap()).to_string();
+            let original_count = (item.spec.replicas.unwrap()).to_string();
             if result {
                 let pat = ScalingMachinery {
                     tobe_replicas: self.replicas,
@@ -93,7 +93,7 @@ impl ResourceExtension for Api<Deployment> {
                 "Parsing deployment {} since its in namespace {:?}",
                 name, namespace
             );
-            let original_count = (item.spec.unwrap().replicas.unwrap()).to_string();
+            let original_count = (item.spec.replicas.unwrap()).to_string();
             let pat = ScalingMachinery {
                 tobe_replicas: replicas,
                 original_replicas: original_count,

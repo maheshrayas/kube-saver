@@ -4,13 +4,8 @@ use crate::parser::ContextData;
 use kube::{Resource, ResourceExt};
 use kube_runtime::controller::Action;
 use log::error;
-use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use tokio::time::Duration;
-#[derive(Serialize, Deserialize, Debug)]
-enum Value {
-    String,
-}
 
 #[cfg(not(tarpaulin_include))]
 pub fn on_error(_object: Arc<Upscaler>, error: &Error, _context: Arc<ContextData>) -> Action {
@@ -114,7 +109,7 @@ fn determine_action(upscaler: &Upscaler) -> UpscalerAction {
         .meta()
         .finalizers
         .as_ref()
-        .map_or(true, |finalizers| finalizers.is_empty())
+        .is_none_or(|finalizers| finalizers.is_empty())
     {
         UpscalerAction::Create
     } else {

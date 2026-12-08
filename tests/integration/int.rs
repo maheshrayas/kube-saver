@@ -33,23 +33,23 @@ async fn test6_check_if_upscales() -> Result<()> {
     // All the below resources must be scaled down to zero
 
     let cj_api = cj.get("test-kuber13-cj1").await.unwrap();
-    assert_eq!(cj_api.spec.unwrap().suspend.unwrap(), true);
+    assert_eq!(cj_api.spec.suspend.unwrap(), true);
 
     let deploy_api = deploy.get("test-kuber13-deploy1").await.unwrap();
-    assert_eq!(deploy_api.spec.unwrap().replicas, Some(0));
+    assert_eq!(deploy_api.spec.replicas, Some(0));
 
     let ss_api = ss.get("test-kuber13-ss1").await.unwrap();
-    assert_eq!(ss_api.spec.unwrap().replicas, Some(0));
+    assert_eq!(ss_api.spec.replicas, Some(0));
     // All the below resources must not be scaled down
 
     let cj_api = cj.get("test-kuber13-cj2").await.unwrap();
-    assert_eq!(cj_api.spec.unwrap().suspend.unwrap(), false);
+    assert_eq!(cj_api.spec.suspend.unwrap(), false);
 
     let deploy_api = deploy.get("test-kuber13-deploy2").await.unwrap();
-    assert_eq!(deploy_api.spec.unwrap().replicas, Some(2));
+    assert_eq!(deploy_api.spec.replicas, Some(2));
 
     let ss_api = ss.get("test-kuber13-ss2").await.unwrap();
-    assert_eq!(ss_api.spec.unwrap().replicas, Some(1));
+    assert_eq!(ss_api.spec.replicas, Some(1));
 
     // kubectl apply the upscale to scale with the condition that was used to scale down
     // "metadata.labels.env =='sit' && metadata.labels.version !='v2'"
@@ -61,12 +61,12 @@ async fn test6_check_if_upscales() -> Result<()> {
     // lets test it with the actual controller in the
 
     let cj_api = cj.get("test-kuber13-cj1").await.unwrap();
-    assert_eq!(cj_api.spec.unwrap().suspend.unwrap(), false);
+    assert_eq!(cj_api.spec.suspend.unwrap(), false);
 
     let deploy_api = deploy.get("test-kuber13-deploy1").await.unwrap();
-    assert_eq!(deploy_api.spec.unwrap().replicas, Some(2));
+    assert_eq!(deploy_api.spec.replicas, Some(2));
 
     let ss_api = ss.get("test-kuber13-ss1").await.unwrap();
-    assert_eq!(ss_api.spec.unwrap().replicas, Some(1));
+    assert_eq!(ss_api.spec.replicas, Some(1));
     Ok(())
 }

@@ -91,7 +91,7 @@ impl Process {
                 Ok(a) => a,
                 Err(e) => {
                     // dont break the loop/process, just report the error to stdout
-                    error!("Error: {}", e.to_string());
+                    error!("Error: {}", e);
                 }
             };
             tokio::time::sleep(interval_millis).await;
@@ -210,7 +210,7 @@ fn slack_alert_initial_comment(id: &str, up_time: bool) -> String {
     if up_time {
         event = "Up";
     }
-    format!("Scaling {} event completed for rule id {}", event, &id)
+    format!("Scaling {} event completed for rule id {}", event, id)
 }
 
 #[test]

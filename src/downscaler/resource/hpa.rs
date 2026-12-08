@@ -47,7 +47,7 @@ impl<'a> Res for Hpa<'a> {
         // TODO: Multiple threads
         for item in list.items {
             let result = item.parse(self.expression).await?;
-            let original_count = (item.spec.unwrap().min_replicas.unwrap()).to_string();
+            let original_count = (item.spec.min_replicas.unwrap()).to_string();
             if result {
                 // if the replicas is set to 0 on the input resource type = 'Namespace', make sure Hpa cannot be set to 0
                 // Hence always set it to 1 and the dependent Deployment will be set to 0
@@ -102,7 +102,7 @@ impl ResourceExtension for Api<HorizontalPodAutoscaler> {
                 "Parsing hpa {} since its in namespace {:?}",
                 name, namespace
             );
-            let original_count = (item.spec.unwrap().min_replicas.unwrap()).to_string();
+            let original_count = (item.spec.min_replicas.unwrap()).to_string();
             // if the replicas is set to 0 on the input resource type = 'Namespace', make sure Hpa cannot be set to 0
             // Hence always set it to 1 and the dependent Deployment will be set to 0
             let replicas = if let Some(0) = replicas {

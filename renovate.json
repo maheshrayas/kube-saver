@@ -18,8 +18,16 @@
   "ignorePaths": ["tests/**"],
   "packageRules": [
     {
+      "description": "kube, kube-runtime, k8s-openapi and schemars must move together; one PR for all update types",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["kube", "kube-runtime", "kube-core", "k8s-openapi", "schemars"],
+      "groupName": "kube-rs",
+      "separateMajorMinor": false
+    },
+    {
       "description": "Group non-major Rust crate updates into one PR",
       "matchManagers": ["cargo"],
+      "matchPackageNames": ["!kube", "!kube-runtime", "!kube-core", "!k8s-openapi", "!schemars"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "rust non-major dependencies"
     },

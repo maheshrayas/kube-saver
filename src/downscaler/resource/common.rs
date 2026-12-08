@@ -50,7 +50,7 @@ impl ScalingMachinery {
     }
 
     async fn action_for_downscale(&self, c: Client) -> Result<Option<ScaledResources>, Error> {
-        info!("downscaling {} : {}", &self.resource_type, &self.name);
+        info!("downscaling {} : {}", self.resource_type, self.name);
         let patch_result = self
             .patching(
                 c.clone(),
@@ -68,7 +68,7 @@ impl ScalingMachinery {
         c: Client,
         scale_up: i32,
     ) -> Result<Option<ScaledResources>, Error> {
-        info!("upscaling {} : {}", &self.resource_type, &self.name);
+        info!("upscaling {} : {}", self.resource_type, self.name);
         let patch_result = self
             .patching(
                 c.clone(),
@@ -86,7 +86,7 @@ impl ScalingMachinery {
             || self
                 .annotations
                 .as_ref()
-                .map_or(true, |a| a.get("kubesaver.com/is_downscaled").is_none())
+                .is_none_or(|a| a.get("kubesaver.com/is_downscaled").is_none())
     }
 
     pub async fn scaling_machinery(
@@ -106,7 +106,7 @@ impl ScalingMachinery {
         }
         if !is_uptime {
             if self.should_downscale_first_time() {
-                info!("downscaling {} : {}", &self.resource_type, &self.name);
+                info!("downscaling {} : {}", self.resource_type, self.name);
                 let patch_result = self
                     .patching(
                         c.clone(),

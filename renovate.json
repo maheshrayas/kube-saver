@@ -7,7 +7,7 @@
     "helpers:pinGitHubActionDigestsToSemver"
   ],
   "timezone": "Australia/Melbourne",
-  "schedule": ["before 6am on monday"],
+  "schedule": ["at any time"],
   "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
   "labels": ["dependencies"],
@@ -37,7 +37,7 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 6am on monday"]
+    "schedule": ["* * * * 1"]
   },
   "vulnerabilityAlerts": {
     "enabled": true,

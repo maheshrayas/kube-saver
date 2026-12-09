@@ -28,7 +28,7 @@ jobs:
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
       - name: Install cargo-tarpaulin
-        uses: taiki-e/install-action@bdc3942aecfc51627dd0210568017d6fbe4162b0 # cargo-tarpaulin
+        uses: taiki-e/install-action@8bc681d42bc4b04311149468ddc33c469097b9bc # cargo-tarpaulin
 
       - name: Run cargo-tarpaulin
         run: cargo tarpaulin --out Xml -- --test-threads 1
